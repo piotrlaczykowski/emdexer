@@ -36,6 +36,18 @@
       "groupSlug": "minor-patch"
     },
     {
+      "description": "cve-diff (CI tooling): its own PR as soon as a version is released, outside the weekly window.",
+      "matchPackageNames": [
+        "harbor.k8s.laczyk.com/cve-diff/cve-diff"
+      ],
+      "groupName": "cve-diff",
+      "groupSlug": "cve-diff",
+      "schedule": [
+        "at any time"
+      ],
+      "minimumReleaseAge": null
+    },
+    {
       "description": "whisper.cpp only publishes a moving `main` tag; pin it to a digest so deploys are reproducible.",
       "matchPackageNames": [
         "ghcr.io/ggml-org/whisper.cpp"

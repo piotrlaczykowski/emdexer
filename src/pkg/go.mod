@@ -12,7 +12,7 @@ require (
 	github.com/jhillyerd/enmime v1.3.0
 	github.com/lib/pq v1.12.3
 	github.com/minio/minio-go/v7 v7.4.1
-	github.com/pkg/sftp v1.13.11
+	github.com/pkg/sftp v1.13.13
 	github.com/prometheus/client_golang v1.25.0
 	github.com/qdrant/go-client v1.20.0
 	github.com/redis/go-redis/v9 v9.23.0

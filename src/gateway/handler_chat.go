@@ -259,7 +259,7 @@ func (s *Server) handleChatCompletions(w http.ResponseWriter, r *http.Request) {
 				return nil, err
 			}
 			// Apply graph expansion to follow-up hop results as well.
-			return s.graphExpandResults(ctx, res, query, vec, searchNS, int(limit)), nil
+			return s.graphExpandResults(ctx, res, query, vec, searchNS, int(limit)), nil // #nosec G115 -- limit is a small positive constant set by the callers
 		}
 		agResults, totalHops, agErr := rag.RunAgenticLoop(
 			r.Context(), s.agenticCfg, searchFn, s.embedder.Embed, audit.Log, llm.CallGeminiStructured,

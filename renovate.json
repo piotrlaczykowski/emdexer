@@ -2,7 +2,8 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended",
-    "helpers:pinGitHubActionDigests"
+    "helpers:pinGitHubActionDigests",
+    "customManagers:githubActionsVersions"
   ],
   "baseBranchPatterns": [
     "main"
@@ -19,11 +20,33 @@
   ],
   "separateMajorMinor": true,
   "separateMultipleMajor": true,
+  "platformAutomerge": false,
+  "automergeStrategy": "squash",
   "postUpdateOptions": [
-    "gomodTidy",
+    "gomodTidyAll",
     "gomodUpdateImportPaths"
   ],
   "packageRules": [
+    {
+      "description": "Majors wait for a human; everything else is merged by Renovate itself once CI is green. A merge to main deploys to the homelab.",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "automerge": true
+    },
+    {
+      "description": "Keep the go directive current: CI builds and runs govulncheck with that Go version.",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchDepTypes": [
+        "golang"
+      ],
+      "rangeStrategy": "bump"
+    },
     {
       "description": "One PR a week for everything that is not a major.",
       "matchUpdateTypes": [

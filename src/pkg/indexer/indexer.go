@@ -173,7 +173,7 @@ func (i *Indexer) recursiveWalk(path string, callback func(path string, isDir bo
 
 			// Limit file size to 50MB to prevent OOM
 			content, err := io.ReadAll(io.LimitReader(f, 50*1024*1024))
-			f.Close()
+			_ = f.Close()
 			if err != nil {
 				log.Printf("[indexer] Skipping file (read failed): path=%s err=%v", fullPath, err)
 				stats.FilesSkipped++

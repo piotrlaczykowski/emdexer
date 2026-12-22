@@ -143,7 +143,7 @@ func checkRelationsMigration(
 	// p.poll() call in Poller.Start() treats every file as new and re-indexes it.
 	if nodeType != "local" && cacheDir != "" {
 		cachePath := cacheDir + "/emdex_cache.db"
-		if rmErr := os.Remove(cachePath); rmErr != nil && !os.IsNotExist(rmErr) {
+		if rmErr := os.Remove(cachePath); rmErr != nil && !os.IsNotExist(rmErr) { // #nosec G703 -- fixed file name in the operator's cache directory
 			log.Printf("[graph] migration: failed to delete metadata cache %s: %v", cachePath, rmErr)
 		} else {
 			log.Printf("[graph] re-index triggered — deleted %s, all files will be re-processed to extract relations", cachePath)

@@ -83,8 +83,8 @@ func (pm *PluginManager) Extract(ctx context.Context, pluginPath string, path st
 	}
 
 	go func() {
-		defer stdin.Close()
-		stdin.Write(inputJSON)
+		defer func() { _ = stdin.Close() }()
+		_, _ = stdin.Write(inputJSON) // a plugin that exits early surfaces through cmd.Output
 	}()
 
 	output, err := cmd.Output()

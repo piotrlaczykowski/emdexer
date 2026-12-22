@@ -62,7 +62,7 @@ func (s *Server) graphExpandResults(ctx context.Context, results []search.Result
 		neighbors = append(neighbors, f)
 	}
 
-	neighborResults, err := search.HybridSearchByPaths(ctx, s.pointsClient, s.collection, query, vector, uint64(limit), namespace, neighbors)
+	neighborResults, err := search.HybridSearchByPaths(ctx, s.pointsClient, s.collection, query, vector, uint64(limit), namespace, neighbors) // #nosec G115 -- limit is a small positive constant set by the callers
 	if err != nil {
 		log.Printf("[graph] neighbor search failed namespace=%q: %v", namespace, err)
 		return results

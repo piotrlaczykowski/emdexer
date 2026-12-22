@@ -130,7 +130,7 @@ func (g *GeminiProvider) embed(text, geminiModel string) ([]float32, error) {
 	})
 
 	client := safenet.NewSafeClient(30 * time.Second)
-	resp, err := client.Post(url, "application/json", bytes.NewReader(body))
+	resp, err := client.Post(url, "application/json", bytes.NewReader(body)) // #nosec G704 -- NewSafeClient blocks SSRF targets
 	if err != nil {
 		return nil, fmt.Errorf("gemini embed HTTP: %w", err)
 	}

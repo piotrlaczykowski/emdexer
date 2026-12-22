@@ -18,6 +18,11 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  # Pinned: with @latest a new gosec release turns every open PR red. Renovate bumps it.
+  # renovate: datasource=go depName=github.com/securego/gosec/v2
+  GOSEC_VERSION: v2.31.0
+
 jobs:
   gosec:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
@@ -34,9 +39,18 @@ jobs:
       - name: Tidy Go module
         run: cd ${{ matrix.module }} && go mod tidy
       - name: Install gosec
-        run: go install github.com/securego/gosec/v2/cmd/gosec@latest
+        run: go install github.com/securego/gosec/v2/cmd/gosec@${{ env.GOSEC_VERSION }}
       - name: Run Gosec Security Scanner (${{ matrix.module }})
-        run: gosec ./${{ matrix.module }}/...
+        # From the module directory: gosec 2.29 run from the repository root scanned 0 files and passed.
+        # G706 (log injection) is excluded: it flags numbers, %q and logSafe() values too; CodeQL covers go/log-injection.
+        run: |
+          set -o pipefail
+          cd ${{ matrix.module }}
+          gosec -exclude=G706 ./... | tee "$RUNNER_TEMP/gosec.log"
+          if grep -qE 'Files +: 0$' "$RUNNER_TEMP/gosec.log"; then
+            echo "::error::gosec scanned no files"
+            exit 1
+          fi
 
   govulncheck:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository

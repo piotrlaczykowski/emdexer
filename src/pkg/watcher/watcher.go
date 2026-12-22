@@ -79,7 +79,7 @@ func New(root string, handler OnFileChange, opts ...OnFileDelete) (*Watcher, err
 	}
 	// Recursively add all existing directories.
 	if err := w.addRecursive(root); err != nil {
-		inner.Close()
+		_ = inner.Close()
 		return nil, fmt.Errorf("initial watch setup: %w", err)
 	}
 	return w, nil
@@ -131,7 +131,7 @@ func (w *Watcher) Start() {
 // Stop shuts down the watcher cleanly.
 func (w *Watcher) Stop() {
 	close(w.stopCh)
-	w.inner.Close()
+	_ = w.inner.Close()
 }
 
 func (w *Watcher) handleEvent(event fsnotify.Event) {

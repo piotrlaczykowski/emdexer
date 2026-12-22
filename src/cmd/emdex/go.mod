@@ -1,6 +1,6 @@
 module github.com/piotrlaczykowski/emdexer/emdex
 
-go 1.27.3
+go 1.27.5
 
 require github.com/piotrlaczykowski/emdexer v1.4.0
 

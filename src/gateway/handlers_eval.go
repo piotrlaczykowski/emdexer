@@ -59,9 +59,9 @@ func (s *Server) handleEval(w http.ResponseWriter, r *http.Request) {
 			return nil, err
 		}
 		if s.bm25Enabled {
-			return search.HybridSearch(ctx, s.pointsClient, s.collection, query, vector, uint64(topK), namespace)
+			return search.HybridSearch(ctx, s.pointsClient, s.collection, query, vector, uint64(topK), namespace) // #nosec G115 -- eval.Run makes topK positive
 		}
-		return search.SearchQdrant(ctx, s.pointsClient, s.collection, vector, uint64(topK), namespace)
+		return search.SearchQdrant(ctx, s.pointsClient, s.collection, vector, uint64(topK), namespace) // #nosec G115 -- eval.Run makes topK positive
 	}
 
 	// Wire up llmFn — use JSON-mode Gemini for all eval calls.

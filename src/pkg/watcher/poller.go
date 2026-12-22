@@ -46,7 +46,7 @@ func NewMetadataCache(dbPath string) (*MetadataCache, error) {
 	if _, err := os.Stat(dbPath); os.IsNotExist(err) {
 		f, err := os.Create(filepath.Clean(dbPath))
 		if err == nil {
-			f.Close()
+			_ = f.Close()
 		}
 	}
 
@@ -317,7 +317,9 @@ func (p *Poller) pollPath(path string) {
 			if ls < now {
 				log.Printf("[poller] Deleted file: %s", pth)
 				if err := p.onDelete(pth); err == nil {
-					p.cache.db.Exec("DELETE FROM file_cache WHERE path = ?", pth)
+					if _, err := p.cache.db.Exec("DELETE FROM file_cache WHERE path = ?", pth); err != nil {
+						log.Printf("[poller] cache delete failed: path=%s err=%v", pth, err)
+					}
 				}
 			}
 		}

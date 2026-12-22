@@ -56,7 +56,7 @@ func NewSFTPFileSystem(host, port, user, password string) (*SFTPFileSystem, erro
 
 	sftpClient, err := sftp.NewClient(client)
 	if err != nil {
-		client.Close()
+		_ = client.Close()
 		return nil, fmt.Errorf("failed to create SFTP client: %w", err)
 	}
 
@@ -87,6 +87,6 @@ func (s *SFTPFileSystem) ReadDir(name string) ([]fs.DirEntry, error) {
 }
 
 func (s *SFTPFileSystem) Close() error {
-	s.sftpClient.Close()
+	_ = s.sftpClient.Close()
 	return s.client.Close()
 }

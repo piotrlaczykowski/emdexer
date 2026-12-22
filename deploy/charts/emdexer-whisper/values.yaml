@@ -5,7 +5,7 @@
 # (renovate.json, pinDigests for whisper.cpp); until then `main` must be pulled every start.
 image:
   repository: ghcr.io/ggml-org/whisper.cpp
-  tag: "main"
+  tag: "main@sha256:283caf5fce484c22aa4a4939bf00eee254a3c015d4f048f0a079b1f00596e483"
   pullPolicy: Always
 
 command: ["/app/build/bin/whisper-server"]

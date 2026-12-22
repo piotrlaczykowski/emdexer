@@ -1,18 +1,18 @@
 name: "Lint PR"
 
 # Runs on a GitHub-hosted runner: it only reads the PR title, and the homelab runners refuse every
-# fork job (cluster-middleware apps/arc-runners-fork-guard). pull_request_target runs this base-branch
-# workflow and never checks out the PR's code.
+# fork job (cluster-middleware apps/arc-runners-fork-guard). Not pull_request_target: GitHub blocks it on
+# public repositories by default (startup_failure), and a read-only token is enough here.
 
 on:
-  pull_request_target:
+  pull_request:
     types:
       - opened
       - edited
       - synchronize
+      - reopened
 
 concurrency:
-  # pull_request_target always runs on the base ref, so group per PR or every PR's check cancels the others.
   group: semantic-pr-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 

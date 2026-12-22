@@ -15,7 +15,7 @@ args: ["-m", "/models/ggml-base.bin", "--host", "0.0.0.0", "--port", "8080"]
 # across restarts; the init container skips the download once the file exists.
 initContainers:
   - name: fetch-model
-    image: curlimages/curl:8.17.0
+    image: curlimages/curl:8.24.0
     command: ["sh", "-c"]
     args:
       - test -s /models/ggml-base.bin || { curl -fsSL -o /models/ggml-base.bin.tmp https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.bin && mv /models/ggml-base.bin.tmp /models/ggml-base.bin; }

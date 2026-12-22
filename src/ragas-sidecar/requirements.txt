@@ -1,9 +1,9 @@
-fastapi==0.161.1
-uvicorn[standard]==0.54.0
+fastapi==0.168.3
+uvicorn[standard]==0.58.0
 ragas==0.4.3
-langchain-community==0.4.1  # ragas 0.4.3 imports langchain_community.chat_models.vertexai, removed in 0.4.2
-langchain-openai==1.7.2
-langchain-google-genai==4.4.2
-httpx==0.28.1
-pytest==9.1.1
-pytest-asyncio==1.4.0
+langchain-community==0.4.2  # ragas 0.4.3 imports langchain_community.chat_models.vertexai, removed in 0.4.2
+langchain-openai==1.8.11
+langchain-google-genai==4.6.0
+httpx==0.29.0
+pytest==9.2.0
+pytest-asyncio==1.5.0

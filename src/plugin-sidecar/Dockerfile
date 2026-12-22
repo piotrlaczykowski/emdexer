@@ -12,15 +12,15 @@
 # Port: 8003
 # ─────────────────────────────────────────────────────────────────────────────
 
-FROM python:3.13-slim
+FROM python:3.15-slim
 
 WORKDIR /app
 
 RUN pip install --no-cache-dir \
-    fastapi==0.161.1 \
-    uvicorn[standard]==0.54.0 \
-    prometheus-client==0.26.0 \
-    python-multipart==0.0.32
+    fastapi==0.168.3 \
+    uvicorn[standard]==0.58.0 \
+    prometheus-client==0.27.0 \
+    python-multipart==0.0.37
 
 COPY server.py .
 

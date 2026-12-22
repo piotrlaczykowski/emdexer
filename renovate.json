@@ -2,7 +2,8 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended",
-    "helpers:pinGitHubActionDigests"
+    "helpers:pinGitHubActionDigests",
+    "customManagers:githubActionsVersions"
   ],
   "baseBranchPatterns": [
     "main"
@@ -20,10 +21,20 @@
   "separateMajorMinor": true,
   "separateMultipleMajor": true,
   "postUpdateOptions": [
-    "gomodTidy",
+    "gomodTidyAll",
     "gomodUpdateImportPaths"
   ],
   "packageRules": [
+    {
+      "description": "Keep the go directive current: CI builds and runs govulncheck with that Go version.",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchDepTypes": [
+        "golang"
+      ],
+      "rangeStrategy": "bump"
+    },
     {
       "description": "One PR a week for everything that is not a major.",
       "matchUpdateTypes": [

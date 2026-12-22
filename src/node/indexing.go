@@ -35,7 +35,7 @@ func startIndexing(root, cwd string, pipelineCfg indexer.PipelineConfig, indexWo
 	if queuePath == "" {
 		queuePath = filepath.Join(cwd, "cache", "queue.db")
 	}
-	_ = os.MkdirAll(filepath.Dir(queuePath), 0700)
+	_ = os.MkdirAll(filepath.Dir(queuePath), 0700) // #nosec G703 -- the queue path is operator config
 	var err error
 	globalQueue, err = queue.NewPersistentQueue(queuePath)
 	if err == nil {
@@ -70,7 +70,7 @@ func startIndexing(root, cwd string, pipelineCfg indexer.PipelineConfig, indexWo
 	if cacheDir == "" {
 		cacheDir = filepath.Join(cwd, "cache")
 	}
-	_ = os.MkdirAll(cacheDir, 0700)
+	_ = os.MkdirAll(cacheDir, 0700) // #nosec G703 -- the cache directory is operator config
 
 	if globalCfg.NodeType == "local" {
 		upsertFn := func(pts []*qdrant.PointStruct) {

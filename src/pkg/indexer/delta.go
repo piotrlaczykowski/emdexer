@@ -103,7 +103,7 @@ func OpenReaderAt(vfsFS interface {
 	}
 	rat, ok := f.(readerAtFile)
 	if !ok {
-		f.Close()
+		_ = f.Close()
 		return nil, fmt.Errorf("vfs file %q does not implement io.ReaderAt (type %T)", name, f)
 	}
 	return rat, nil

@@ -93,11 +93,11 @@ func (w *SDWriter) Write(nodes []registry.NodeInfo) {
 
 	// Atomic write via temp file + rename.
 	tmp := w.path + ".tmp"
-	if err := os.MkdirAll(filepath.Dir(w.path), 0755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(w.path), 0755); err != nil { // #nosec G301 -- Prometheus reads the directory as another user
 		log.Printf("[sd-writer] mkdir error: %v", err)
 		return
 	}
-	if err := os.WriteFile(tmp, data, 0644); err != nil {
+	if err := os.WriteFile(tmp, data, 0644); err != nil { // #nosec G306 -- Prometheus reads the file as another user
 		log.Printf("[sd-writer] write error: %v", err)
 		return
 	}

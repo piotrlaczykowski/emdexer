@@ -31,7 +31,7 @@ func Build(tlsEnabled bool, certFile, keyFile, caFile string) (grpc.DialOption, 
 	cfg := &tls.Config{}
 
 	if caFile != "" {
-		pem, err := os.ReadFile(filepath.Clean(caFile))
+		pem, err := os.ReadFile(filepath.Clean(caFile)) // #nosec G703 -- the CA path is operator config
 		if err != nil {
 			return nil, fmt.Errorf("qdrantcreds: read CA cert %q: %w", caFile, err)
 		}
@@ -41,7 +41,7 @@ func Build(tlsEnabled bool, certFile, keyFile, caFile string) (grpc.DialOption, 
 		}
 		cfg.RootCAs = pool
 	} else {
-		cfg.InsecureSkipVerify = true //nolint:gosec // opt-in for self-signed Qdrant deployments
+		cfg.InsecureSkipVerify = true // #nosec G402 -- opt-in for self-signed Qdrant deployments
 	}
 
 	if certFile != "" && keyFile != "" {

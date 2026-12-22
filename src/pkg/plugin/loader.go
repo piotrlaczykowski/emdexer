@@ -142,7 +142,9 @@ func (s *sidecarPlugin) Extract(ctx context.Context, filename string, data []byt
 	if _, err = fw.Write(data); err != nil {
 		return "", nil, fmt.Errorf("sidecar plugin %s: write form file: %w", s.name, err)
 	}
-	mw.Close()
+	if err := mw.Close(); err != nil {
+		return "", nil, fmt.Errorf("sidecar plugin %s: close form: %w", s.name, err)
+	}
 
 	reqURL := s.extractURL + "?plugin=" + url.QueryEscape(s.name)
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, reqURL, &body)
@@ -193,7 +195,7 @@ func loadFromSidecar(extractURL string) ([]ExtractorPlugin, error) {
 	baseURL := strings.TrimSuffix(extractURL, "/extract")
 	client := &http.Client{Timeout: 10 * time.Second}
 
-	resp, err := client.Get(baseURL + "/plugins")
+	resp, err := client.Get(baseURL + "/plugins") // #nosec G704 -- EMDEX_PLUGIN_SIDECAR_URL is operator config
 	if err != nil {
 		return nil, fmt.Errorf("plugin sidecar: GET /plugins: %w", err)
 	}

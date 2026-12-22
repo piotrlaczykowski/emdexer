@@ -8,28 +8,33 @@ import (
 	"fmt"
 	"io"
 	"log"
+	"math"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
 )
 
 func getMaxArchiveEntrySize() int64 {
-	maxSizeStr := os.Getenv("EMDEX_MAX_ARCHIVE_ENTRY_SIZE")
-	maxSize := int64(10 * 1024 * 1024) // 10MB default
-	if maxSizeStr != "" {
-		if strings.HasSuffix(maxSizeStr, "MB") {
-			fmt.Sscanf(strings.TrimSuffix(maxSizeStr, "MB"), "%d", &maxSize)
-			maxSize *= 1024 * 1024
-		} else if strings.HasSuffix(maxSizeStr, "GB") {
-			fmt.Sscanf(strings.TrimSuffix(maxSizeStr, "GB"), "%d", &maxSize)
-			maxSize *= 1024 * 1024 * 1024
-		} else {
-			fmt.Sscanf(maxSizeStr, "%d", &maxSize)
-		}
+	const defaultSize = int64(10 * 1024 * 1024) // 10MB
+	raw := os.Getenv("EMDEX_MAX_ARCHIVE_ENTRY_SIZE")
+	if raw == "" {
+		return defaultSize
 	}
-	return maxSize
+	num, unit := raw, int64(1)
+	if v, ok := strings.CutSuffix(raw, "MB"); ok {
+		num, unit = v, 1024*1024
+	} else if v, ok := strings.CutSuffix(raw, "GB"); ok {
+		num, unit = v, 1024*1024*1024
+	}
+	n, err := strconv.ParseInt(strings.TrimSpace(num), 10, 64)
+	if err != nil || n <= 0 || n > math.MaxInt64/unit {
+		log.Printf("[vfs] EMDEX_MAX_ARCHIVE_ENTRY_SIZE=%q is invalid; using default 10MB", raw)
+		return defaultSize
+	}
+	return n * unit
 }
 
 func sanitizeArchivePath(p string) (string, error) {
@@ -132,7 +137,7 @@ func (a *ArchiveFileSystem) readZip(buf []byte, archivePath string) ([]ArchiveEn
 		// Limit archive entry size
 		maxSize := getMaxArchiveEntrySize()
 		content, _ := io.ReadAll(io.LimitReader(rc, maxSize))
-		rc.Close()
+		_ = rc.Close()
 
 		entries = append(entries, ArchiveEntry{
 			Name:    cleanPath,

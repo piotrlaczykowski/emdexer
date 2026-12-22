@@ -315,7 +315,7 @@ func newApp() *App {
 	if cacheDir == "" {
 		cacheDir = filepath.Join(cwd, "cache")
 	}
-	_ = os.MkdirAll(cacheDir, 0700)
+	_ = os.MkdirAll(cacheDir, 0700) // #nosec G703 -- the cache directory is operator config
 	if watcher.IsEphemeralFS(cacheDir) {
 		log.Printf("[cache] WARNING: %s is on an ephemeral filesystem (tmpfs/overlay). "+
 			"Delta indexing will silently regress to full re-indexing on every restart. "+

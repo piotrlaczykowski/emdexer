@@ -53,7 +53,7 @@ func FanOutSearch(ctx context.Context, pc qdrant.PointsClient, collection string
 	}
 	wg.Wait()
 
-	return MergeRRF(perNS, int(limit)), failedNS, nil
+	return MergeRRF(perNS, int(limit)), failedNS, nil // #nosec G115 -- limit is a small constant set by the callers
 }
 
 // FanOutHybridSearch runs parallel HybridSearch calls across multiple namespaces
@@ -90,7 +90,7 @@ func FanOutHybridSearch(ctx context.Context, pc qdrant.PointsClient, collection 
 	}
 	wg.Wait()
 
-	return MergeRRF(perNS, int(limit)), failedNS, nil
+	return MergeRRF(perNS, int(limit)), failedNS, nil // #nosec G115 -- limit is a small constant set by the callers
 }
 
 // FanOutKeywordSearch runs parallel KeywordSearch calls across multiple namespaces
@@ -127,7 +127,7 @@ func FanOutKeywordSearch(ctx context.Context, pc qdrant.PointsClient, collection
 	}
 	wg.Wait()
 
-	return MergeRRF(perNS, int(limit)), failedNS, nil
+	return MergeRRF(perNS, int(limit)), failedNS, nil // #nosec G115 -- limit is a small constant set by the callers
 }
 
 // ResolveNamespaces returns the list of namespaces to search.

@@ -265,7 +265,7 @@ func (s *Server) graphExpandResultsWithDepth(ctx context.Context, results []sear
 		neighbors = append(neighbors, f)
 	}
 
-	neighborResults, err := search.HybridSearchByPaths(ctx, s.pointsClient, s.collection, query, vector, uint64(limit), namespace, neighbors)
+	neighborResults, err := search.HybridSearchByPaths(ctx, s.pointsClient, s.collection, query, vector, uint64(limit), namespace, neighbors) // #nosec G115 -- limit is a small positive constant set by the callers
 	if err != nil {
 		log.Printf("[graph-search] neighbor search failed namespace=%q: %v", namespace, err)
 		return results

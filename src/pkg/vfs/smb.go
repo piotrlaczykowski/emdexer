@@ -34,7 +34,7 @@ func NewSMBFileSystem(host, user, password, shareName string) (*SMBFileSystem, e
 
 	share, err := s.Mount(shareName)
 	if err != nil {
-		s.Logoff()
+		_ = s.Logoff()
 		return nil, fmt.Errorf("failed to mount SMB share: %w", err)
 	}
 
@@ -65,6 +65,6 @@ func (s *SMBFileSystem) ReadDir(name string) ([]fs.DirEntry, error) {
 }
 
 func (s *SMBFileSystem) Close() error {
-	s.share.Umount()
+	_ = s.share.Umount()
 	return s.session.Logoff()
 }

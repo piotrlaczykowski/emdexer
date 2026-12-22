@@ -18,7 +18,7 @@ services:
   # ============================================================
 
   qdrant:
-    image: qdrant/qdrant:v1.20.0
+    image: qdrant/qdrant:v1.20.4
     deploy:
       resources:
         limits:

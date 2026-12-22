@@ -12,7 +12,7 @@
 # Override with RERANKER_MODEL env var.
 # ─────────────────────────────────────────────────────────────────────────────
 
-FROM python:3.13-slim
+FROM python:3.15-slim
 
 WORKDIR /app
 
@@ -20,10 +20,10 @@ WORKDIR /app
 RUN pip install --no-cache-dir \
     --extra-index-url https://download.pytorch.org/whl/cpu \
     torch==2.14.1+cpu \
-    sentence-transformers==6.2.0 \
-    fastapi==0.161.1 \
-    uvicorn[standard]==0.54.0 \
-    pydantic==2.14.1
+    sentence-transformers==6.3.0 \
+    fastapi==0.168.3 \
+    uvicorn[standard]==0.58.0 \
+    pydantic==2.14.4
 
 # Create non-root user and set up cache directory before model download.
 # Fixed numeric uid/gid: Kubernetes' runAsNonRoot can only verify a numeric USER.

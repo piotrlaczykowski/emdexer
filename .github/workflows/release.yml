@@ -42,7 +42,7 @@ jobs:
             build_context: src/plugin-sidecar
             build_contexts: plugins=plugins
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
       - name: Resolve version
         id: version
@@ -51,7 +51,7 @@ jobs:
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
 
       - name: Log in to GHCR
-        uses: docker/login-action@v4
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -59,13 +59,13 @@ jobs:
 
       # The ARC runner has no Docker daemon; build on the shared BuildKit (BUILDKIT_HOST, set on the runner pod).
       - name: Set up Buildx (remote BuildKit)
-        uses: docker/setup-buildx-action@v4
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
         with:
           driver: remote
           endpoint: tcp://buildkit.buildkit.svc.cluster.local:1234
 
       - name: Build and push
-        uses: docker/build-push-action@v7
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: ${{ matrix.build_context }}
           file: ${{ matrix.dockerfile }}
@@ -86,10 +86,10 @@ jobs:
         goos: [linux, darwin]
         goarch: [amd64, arm64]
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
         with:
           go-version-file: src/pkg/go.mod
 
@@ -109,7 +109,7 @@ jobs:
           mv bin/emdex-node dist/emdex-node-${{ matrix.goos }}-${{ matrix.goarch }}
 
       - name: Upload to GitHub Release
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
         with:
           files: dist/*
 
@@ -122,7 +122,7 @@ jobs:
     needs: binaries
     runs-on: arc-emdexer
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
       - name: Resolve version
         id: version
@@ -133,9 +133,9 @@ jobs:
       - name: Set up Helm
         # Pinned to v4.3.1 (latest stable). Bump to the first release containing helm/helm#31964
         # (fix: toPrettyJson HTML-escaping of &, <, > in chart templates) once it merges.
-        uses: azure/setup-helm@v5
+        uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
         with:
-          version: v4.3.1
+          version: v4.3.3
 
       - name: Log in to GHCR (Helm)
         run: |

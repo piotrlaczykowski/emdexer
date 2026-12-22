@@ -43,10 +43,11 @@ jobs:
       - name: Run Gosec Security Scanner (${{ matrix.module }})
         # From the module directory: gosec 2.29 run from the repository root scanned 0 files and passed.
         # G706 (log injection) is excluded: it flags numbers, %q and logSafe() values too; CodeQL covers go/log-injection.
+        # Two packages at a time: with one per CPU (8) src/pkg needs 4.9 GiB and the 3 GiB runner is OOM-killed; with 2 it needs 2.2 GiB.
         run: |
           set -o pipefail
           cd ${{ matrix.module }}
-          gosec -exclude=G706 ./... | tee "$RUNNER_TEMP/gosec.log"
+          gosec -concurrency=2 -exclude=G706 ./... | tee "$RUNNER_TEMP/gosec.log"
           if grep -qE 'Files +: 0$' "$RUNNER_TEMP/gosec.log"; then
             echo "::error::gosec scanned no files"
             exit 1

@@ -94,13 +94,6 @@
       "dependencyDashboardApproval": true
     },
     {
-      "description": "langchain-community 0.4.2 removed chat_models.vertexai, which ragas 0.4.3 imports.",
-      "matchPackageNames": [
-        "langchain-community"
-      ],
-      "allowedVersions": "<0.4.2"
-    },
-    {
       "description": "torch is installed as a +cpu build from the PyTorch index, which PyPI does not carry; bump it by hand.",
       "matchManagers": [
         "custom.regex"

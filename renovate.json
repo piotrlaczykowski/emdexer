@@ -61,7 +61,7 @@
     {
       "description": "cve-diff (CI tooling): its own PR as soon as a version is released, outside the weekly window.",
       "matchPackageNames": [
-        "harbor.k8s.laczyk.com/cve-diff/cve-diff"
+        "ghcr.io/piotrlaczykowski/cve-diff"
       ],
       "groupName": "cve-diff",
       "groupSlug": "cve-diff",

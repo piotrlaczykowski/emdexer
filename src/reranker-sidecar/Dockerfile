@@ -21,7 +21,7 @@ RUN pip install --no-cache-dir \
     --extra-index-url https://download.pytorch.org/whl/cpu \
     torch==2.14.1+cpu \
     sentence-transformers==6.3.0 \
-    fastapi==0.168.3 \
+    fastapi==0.170.6 \
     uvicorn[standard]==0.58.0 \
     pydantic==2.14.4
 

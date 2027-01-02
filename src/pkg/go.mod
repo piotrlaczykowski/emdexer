@@ -14,7 +14,7 @@ require (
 	github.com/minio/minio-go/v7 v7.4.1
 	github.com/pkg/sftp v1.13.13
 	github.com/prometheus/client_golang v1.25.0
-	github.com/qdrant/go-client v1.20.5
+	github.com/qdrant/go-client v1.21.0
 	github.com/redis/go-redis/v9 v9.24.1
 	github.com/willscott/go-nfs-client v0.0.0-20251022144359-801f10d98886
 	github.com/zeebo/xxh3 v1.2.1

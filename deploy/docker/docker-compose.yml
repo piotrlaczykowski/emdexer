@@ -1,6 +1,6 @@
 services:
   qdrant:
-    image: qdrant/qdrant:v1.20.4
+    image: qdrant/qdrant:v1.21.0
     # No host port mappings — Qdrant is internal only.
     # Access via the emdexer-net Docker network (qdrant:6333/6334).
     deploy:

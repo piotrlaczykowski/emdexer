@@ -26,7 +26,7 @@ WORKDIR /app
 
 RUN pip install --no-cache-dir \
     extractous==0.3.0 \
-    fastapi==0.168.3 \
+    fastapi==0.170.6 \
     uvicorn[standard]==0.58.0 \
     python-multipart==0.0.37
 

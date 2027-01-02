@@ -124,8 +124,8 @@ github.com/prometheus/common v0.72.1 h1:ZAiQed/nk8IIcsdzb2TlJu23NEUDyDLQ9TXTN2WR
 github.com/prometheus/common v0.72.1/go.mod h1:1IoBY4IRaJnhs2ESjNzjilP1cJ/P8pimGoomq7zRXrA=
 github.com/prometheus/procfs v0.22.0 h1:6q9+/JL9IKAPbCmBrv9n5O5Ty3NKnciV5X7YGw0oics=
 github.com/prometheus/procfs v0.22.0/go.mod h1:CvmFr/GVhIjIvWJZW3tgkODBQMRIf0EyWMQLHCHab58=
-github.com/qdrant/go-client v1.20.5 h1:uxv2jEXusarcQfU4CIyavl2V1eXDZJ8sunIwvGZRz/s=
-github.com/qdrant/go-client v1.20.5/go.mod h1:OMgY1aaW4lTCas2wOKcDBMoo5dMhHCg+k2ec47slatM=
+github.com/qdrant/go-client v1.21.0 h1:NtidBwqNyuE6tOTYitGupY21zW0al7pllTTxz0+h+XQ=
+github.com/qdrant/go-client v1.21.0/go.mod h1:qRpu6aFSyp6k0xmQ0oDo6bkBPr/N3DYd7EyAmbN2cQo=
 github.com/rasky/go-xdr v0.0.0-20170124162913-1a41d1a06c93 h1:UVArwN/wkKjMVhh2EQGC0tEc1+FqiLlvYXY5mQ2f8Wg=
 github.com/rasky/go-xdr v0.0.0-20170124162913-1a41d1a06c93/go.mod h1:Nfe4efndBz4TibWycNE+lqyJZiMX4ycx+QKV8Ta0f/o=
 github.com/redis/go-redis/v9 v9.24.1 h1:WZ9a1QO2mkLFLYyQ1IPFvS4xBuCuZy9eXtIxppdj/Z0=

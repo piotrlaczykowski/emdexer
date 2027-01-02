@@ -5,7 +5,7 @@ go 1.27.5
 require (
 	github.com/piotrlaczykowski/emdexer v1.5.0
 	github.com/prometheus/client_golang v1.25.0
-	github.com/qdrant/go-client v1.20.5
+	github.com/qdrant/go-client v1.21.0
 	go.opentelemetry.io/otel v1.48.0
 	google.golang.org/grpc v1.86.0
 	google.golang.org/protobuf v1.36.12
